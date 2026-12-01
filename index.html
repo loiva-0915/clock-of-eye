@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cabin at the Lake</title>
+    <link rel="stylesheet" href="eye.css">
+</head>
+
+<body>
+
+    
+
+    <div class="container">
+
+
+        <div class="eye">
+            <div class="iris">
+                <div class="pupil" id="pupil">
+                    <div class="light"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="clock">00:00:00</div>
+
+        
+
+    </div>
+
+    <div class="bottom">
+        <span>REC ●</span>
+        <span>BATTERY : LOW</span>
+    </div>
+
+<script>
+
+    const clock = document.getElementById('clock');
+    const pupil = document.getElementById('pupil');
+    const eye = document.querySelector('.eye');
+    const light = document.querySelector('.light');
+
+    let lastBlinkMinute = -1;
+
+    function blinkEye() {
+        eye.classList.remove('blink');
+        void eye.offsetWidth;
+        eye.classList.add('blink');
+    }
+
+    function tick() {
+
+        const now = new Date();
+
+        const time = new Date(
+            now.toLocaleString("en-US", {
+                timeZone: "America/New_York"
+            })
+        );
+
+        const h = time.getHours();
+        const m = time.getMinutes();
+        const s = time.getSeconds();
+
+        const hh = String(h).padStart(2, '0');
+        const mm = String(m).padStart(2, '0');
+        const ss = String(s).padStart(2, '0');
+
+        clock.textContent = hh + ':' + mm + ':' + ss;
+
+     
+
+        const angle = (h % 12) * 30 + m * 0.5;
+
+        const radian = (angle - 90) * Math.PI / 180;
+
+        const x = Math.cos(radian) * 20;
+        const y = Math.sin(radian) * 14;
+
+        pupil.style.left = (50 + x) + '%';
+        pupil.style.top = (50 + y) + '%';
+
+       
+
+        const secondAngle = s * 6;
+        const secondRadian = (secondAngle - 90) * Math.PI / 180;
+
+        const lightX = Math.cos(secondRadian) * 12;
+        const lightY = Math.sin(secondRadian) * 12;
+
+        light.style.left = (50 + lightX) + '%';
+        light.style.top = (50 + lightY) + '%';
+
+        // Blink once every minute
+
+        if (s === 0 && lastBlinkMinute !== m) {
+            blinkEye();
+            lastBlinkMinute = m;
+        }
+
+       
+
+        if (h >= 0 && h < 5) {
+            document.body.style.backgroundColor = '#090d0c';
+        } else if (h >= 5 && h < 18) {
+            document.body.style.backgroundColor = '#18201d';
+        } else {
+            document.body.style.backgroundColor = '#100e12';
+        }
+
+    }
+
+    tick();
+    setInterval(tick, 1000);
+
+</script>
+
+</body>
+</html>
